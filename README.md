@@ -32,6 +32,7 @@ pip install -r requirements.txt
 3. Create a `.env` file in the project root and add your API keys:
 
 GLADIA_API_KEY=your_gladia_api_key
+
 DEEPL_API_KEY=your_deepl_api_key
 
 4. Run the application:
