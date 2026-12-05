@@ -5,7 +5,7 @@ Live Translator (Bluetooth) is an app for real-time speech translation during ph
 ## Features
 - Audio capture from phone via Bluetooth (A2DP Sink).
 - Real-time speech recognition using Gladia API (Gladia Streaming API).
-- Translation on 35+ languages (DeepL API).
+- Translation on 37 languages (DeepL API).
 - A beautiful, semi-transparent interface built with PyQt6 (drag-and-drop, resizing).
 - Saving the translation history to a text file with timestamps.
 
