@@ -15,10 +15,9 @@ from gladiaio_sdk import (
 )
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, 
-    QTextEdit, QComboBox, QPushButton, QLabel, QFrame, QFileDialog,
-    QSizePolicy
+    QTextEdit, QComboBox, QPushButton, QLabel, QFrame, QFileDialog
 )
-from PyQt6.QtCore import Qt, pyqtSignal, QPoint
+from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtGui import QTextCursor, QPainter, QPen, QColor
 
 load_dotenv()
@@ -347,8 +346,20 @@ class TranslatorWindow(QMainWindow):
             self.status_signal.emit("❌ Error: Device A2DP SNK not found.")
             return
             
-        self.status_signal.emit(f"Listening: {self.target_mic.name}")
         
+        wait_time = 0
+        while not self.ws and wait_time < 50:
+            time.sleep(0.1)
+            wait_time += 1
+        
+        if not self.ws:
+            self.status_signal.emit("❌ Error: Gladia session not established.")
+            return
+
+        self.status_signal.emit("Warming up Gladia...")
+        time.sleep(1.5)  
+
+        self.status_signal.emit(f"Listening: {self.target_mic.name}")
         with self.target_mic.recorder(samplerate=16000, channels=1, blocksize=8000) as rec:
             while self.running:
                 frames = rec.record(numframes=8000)
