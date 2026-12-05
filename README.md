@@ -5,47 +5,12 @@ Live Translator (Bluetooth) is an app for real-time speech translation during ph
 ## Features
 - Audio capture from phone via Bluetooth (A2DP Sink).
 - Real-time speech recognition using Gladia API (Gladia Streaming API).
-- Translation on 37 languages (DeepL API) {
-    "Russian": "RU",
-    "English (US)": "EN-US",
-    "English (UK)": "EN-GB",
-    "German": "DE",
-    "French": "FR",
-    "Spanish": "ES",
-    "Italian": "IT",
-    "Ukrainian": "UK",
-    "Polish": "PL",
-    "Portuguese (Brazil)": "PT-BR",
-    "Portuguese (Portugal)": "PT-PT",
-    "Bulgarian": "BG",
-    "Czech": "CS",
-    "Danish": "DA",
-    "Greek": "EL",
-    "Estonian": "ET", 
-    "Finnish": "FI", 
-    "Hungarian": "HU", 
-    "Lithuanian": "LT", 
-    "Latvian": "LV", 
-    "Norwegian": "NB", 
-    "Romanian": "RO",
-    "Slovak": "SK", 
-    "Slovenian": "SL", 
-    "Swedish": "SV",
-    "Catalan": "CA",
-    "Turkish": "TR",
-    "Arabic": "AR",
-    "Hebrew": "HE",
-    "Hindi": "HI",
-    "Punjabi": "PA",
-    "Thai": "TH",
-    "Vietnamese": "VI",
-    "Chinese (Simplified)": "ZH",
-    "Japanese": "JA",
-    "Korean": "KO",
-    "Indonesian": "ID"
-}
+- Translation on 37 languages (DeepL API). 
 - A beautiful, semi-transparent interface built with PyQt6 (drag-and-drop, resizing).
 - Saving the translation history to a text file with timestamps.
+- 
+### Supported Languages
+Russian, English (US/UK), German, French, Spanish, Italian, Ukrainian, Polish, Portuguese (Brazil/Portugal), Bulgarian, Czech, Danish, Greek, Estonian, Finnish, Hungarian, Lithuanian, Latvian, Norwegian, Romanian, Slovak, Slovenian, Swedish, Catalan, Turkish, Arabic, Hebrew, Hindi, Punjabi, Thai, Vietnamese, Chinese (Simplified), Japanese, Korean, Indonesian.
 
 ## Requirements
 - Windows 10 (version 2004 or newer) or Windows 11.
