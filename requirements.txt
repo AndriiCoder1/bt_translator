@@ -10,3 +10,8 @@ aiohttp
 pycaw
 comtypes
 scipy
+PyQt6
+python-dotenv
+requests
+gladiaio-sdk
+
