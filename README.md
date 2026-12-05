@@ -18,8 +18,8 @@ Live Translator (Bluetooth) is an app for real-time speech translation during ph
 ## Installation and Running
 1. Clone the repository:
 ```bash
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
+git clone https://github.com/AndriiCoder1/bt_translator.git
+cd /bt_translator
 ```
 2. Create a virtual environment and install the dependencies:
 ```bash
