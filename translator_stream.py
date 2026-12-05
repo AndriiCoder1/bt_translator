@@ -15,10 +15,11 @@ from gladiaio_sdk import (
 )
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, 
-    QTextEdit, QComboBox, QPushButton, QLabel, QFrame, QFileDialog
+    QTextEdit, QComboBox, QPushButton, QLabel, QFrame, QFileDialog,
+    QSizePolicy
 )
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QTextCursor
+from PyQt6.QtCore import Qt, pyqtSignal, QPoint
+from PyQt6.QtGui import QTextCursor, QPainter, QPen, QColor
 
 load_dotenv()
 
@@ -68,6 +69,26 @@ TARGET_LANGS = {
     "Korean": "KO",
     "Indonesian": "ID"
 }
+
+class ResizeGrip(QWidget):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.setFixedSize(20, 20)
+        self.setCursor(Qt.CursorShape.SizeFDiagCursor)
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+
+        pen = QPen(QColor(150, 150, 150, 200))
+        pen.setWidth(2)
+        painter.setPen(pen)
+        
+        w = self.width()
+        h = self.height()
+        painter.drawLine(w - 4, h - 10, w - 10, h - 4)
+        painter.drawLine(w - 4, h - 16, w - 16, h - 4)
+        painter.drawLine(w - 4, h - 2, w - 2, h - 4)
 
 class TranslatorWindow(QMainWindow):
     new_text_signal = pyqtSignal(str, str, str)
@@ -132,8 +153,22 @@ class TranslatorWindow(QMainWindow):
         self.lang_combo.addItems(list(TARGET_LANGS.keys()))
         self.lang_combo.setStyleSheet("""
             QComboBox {
-                background-color: rgba(255, 255, 255, 0.1); color: white;
-                border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 5px; padding: 4px 8px;
+                background-color: rgba(255, 255, 255, 0.1); 
+                color: white;
+                border: 1px solid rgba(255, 255, 255, 0.2); 
+                border-radius: 5px; 
+                padding: 4px 8px;
+            }
+            QComboBox::drop-down {
+                border: none;
+            }
+            QComboBox QAbstractItemView {
+                background-color: rgba(30, 30, 30, 0.95);
+                color: white;
+                selection-background-color: rgba(37, 99, 235, 0.8); /* Синий фон при наведении */
+                selection-color: white;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 5px;
             }
         """)
 
@@ -183,12 +218,22 @@ class TranslatorWindow(QMainWindow):
         self.status_label.setStyleSheet("color: #888; padding: 10px 15px; border: none; background: transparent;")
         main_layout.addWidget(self.status_label)
 
+        self.resize_grip = ResizeGrip(self)
+        self.resize_grip.setFixedSize(20, 20)
+        self.resize_grip.setStyleSheet("background: transparent;")
+        self.resize_grip.setCursor(Qt.CursorShape.SizeFDiagCursor)
+        self.resize_grip.setParent(self.central_widget)
+        self.resize_grip.move(self.width() - 20, self.height() - 20)
+
         self.new_text_signal.connect(self._append_text)
         self.status_signal.connect(self._update_status)
 
     def mousePressEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:
-            if event.pos().y() < 45 and not self.is_in_resize_zone(event.pos()):
+            if self.resize_grip.underMouse():
+                self.resizing = True
+                self.oldPos = event.globalPosition().toPoint()
+            elif event.pos().y() < 45 and not self.is_in_resize_zone(event.pos()):
                 self.dragging = True
                 self.oldPos = event.globalPosition().toPoint()
             elif self.is_in_resize_zone(event.pos()):
@@ -212,6 +257,7 @@ class TranslatorWindow(QMainWindow):
             new_height = max(self.minimumHeight(), self.height() + delta.y())
             self.resize(new_width, new_height)
             self.oldPos = event.globalPosition().toPoint()
+            self.resize_grip.move(new_width - 20, new_height - 20)
 
     def mouseReleaseEvent(self, event):
         self.dragging = False
