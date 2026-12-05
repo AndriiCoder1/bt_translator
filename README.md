@@ -5,7 +5,7 @@ Live Translator (Bluetooth) is an app for real-time speech translation during ph
 ## Features
 - Audio capture from phone via Bluetooth (A2DP Sink).
 - Real-time speech recognition using Gladia API (Gladia Streaming API).
-- Translation on 35+ languages (DeepL API).
+- Translation on 37 languages (DeepL API).
 - A beautiful, semi-transparent interface built with PyQt6 (drag-and-drop, resizing).
 - Saving the translation history to a text file with timestamps.
 
@@ -18,8 +18,8 @@ Live Translator (Bluetooth) is an app for real-time speech translation during ph
 ## Installation and Running
 1. Clone the repository:
 ```bash
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
+git clone https://github.com/AndriiCoder1/bt_translator.git
+cd bt_translator
 ```
 2. Create a virtual environment and install the dependencies:
 ```bash
@@ -31,8 +31,9 @@ pip install -r requirements.txt
 ```
 3. Create a `.env` file in the project root and add your API keys:
 
-GLADIA_API_KEY=your_gladia_api_key
-DEEPL_API_KEY=your_deepl_api_key
+- GLADIA_API_KEY=your_gladia_api_key
+
+- DEEPL_API_KEY=your_deepl_api_key
 
 4. Run the application:
 ```bash
@@ -40,14 +41,24 @@ python translator_stream.py
 ```
 
 ## Building the .exe
+
+You need to build **two separate executables**: one for the Bluetooth receiver and one for the translator.
+
 1. Install PyInstaller:
 ```bash
 pip install pyinstaller
 ```
-2. Build the .exe:
+2. Build the Bluetooth Receiver (using the included build.spec file):
+```bash
+pyinstaller build.spec
+```
+3. Build the Translator.exe:
 ```bash
 pyinstaller --onefile --windowed --name "Translator" translator_stream.py
 ```
+This will create dist/Translator.exe.
+
+## Important: Copy the generated Translator.exe into the dist/BluetoothAudioSink/ folder (next to BluetoothAudioSink.exe). Also, make sure your .env file with API keys is placed in this same folder.
 
 ## Credits
 The logic behind the Bluetooth audio capture (A2DP Sink) is based on the [bt-audio-sink](https://github.com/InfiArtt/bt-audio-sink) project (by InfiArtt), distributed under the MIT license.
