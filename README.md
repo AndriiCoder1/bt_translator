@@ -70,6 +70,18 @@ You can place Translator.exe anywhere you like. Just make sure your .env file wi
 The logic behind the Bluetooth audio capture (A2DP Sink) is based on the [bt-audio-sink](https://github.com/InfiArtt/bt-audio-sink) project (by InfiArtt), distributed under the MIT license.
 I developed the entire translation pipeline, the PyQt6 interface, and the logic for working with Gladia/DeepL.
 
+### Related Projects
+
+| Project | Description | Tech Stack |
+|---------|-------------|------------|
+| [**SwissLegalAssist**](https://github.com/AndriiCoder1/swiss-legal-assistant)	| AI legal research assistant (RAG)	| Django, pgvector, Groq, Hugging Face |
+| [**Kolo**](https://github.com/AndriiCoder1/kolo) | Cooperative CivicTech for migrant integration | Django, DRF, Stripe, Ollama AI, Resend |
+| [**EverRest**](https://github.com/AndriiCoder1/copy_everest) | Digital memorial platform (SaaS) | Django, PostgreSQL, Docker, Celery, Ollama AI |
+| [**Video Chat with Sign Language**](https://github.com/AndriiCoder1/video-chat) | Real-time sign language translation | React, Three.js, MediaPipe, Ollama AI, WebRTC |
+| [**ChatHelp**](https://github.com/AndriiCoder1/chathelp) | Personal AI assistant with voice | Node.js, Python, Hugging Face, Whisper |
+
+---
+
 ##  Contact & Social
 
 - **GitHub:** [github.com/AndriiCoder1](https://github.com/AndriiCoder1)
