@@ -12,6 +12,14 @@ Live Translator (Bluetooth) is an app for real-time speech translation during ph
 ### Supported Languages
 Russian, English (US/UK), German, French, Spanish, Italian, Ukrainian, Polish, Portuguese (Brazil/Portugal), Bulgarian, Czech, Danish, Greek, Estonian, Finnish, Hungarian, Lithuanian, Latvian, Norwegian, Romanian, Slovak, Slovenian, Swedish, Catalan, Turkish, Arabic, Hebrew, Hindi, Punjabi, Thai, Vietnamese, Chinese (Simplified), Japanese, Korean, Indonesian.
 
+## Implementation Highlights
+
+- ✅ **Real-time Audio Streaming** — Bypasses file-saving, sending raw PCM data directly to Gladia via WebSocket.
+- ✅ **Multi-threaded Architecture** — Heavy API calls and audio capture run in the background, keeping the PyQt6 interface completely fluid.
+- ✅ **Dynamic Language Switching** — Change the target language on the fly without restarting the translation.
+- ✅ **Graceful Error Handling** — Handles Bluetooth disconnects and API limits without crashing the app.
+- ✅ **Session History & Export** — Keeps a local memory of translations and allows exporting to `.txt` with a single click.
+  
 ## Requirements
 - Windows 10 (version 2004 or newer) or Windows 11.
 - Bluetooth adapter on PC.
@@ -84,6 +92,7 @@ I developed the entire translation pipeline, the PyQt6 interface, and the logic 
 ## About the Author
 
 This project was created by **Andrii Kovalov** ([@AndriiCoder1](https://github.com/AndriiCoder1)).
+
 - **Purpose:** To break down language barriers during international calls and remote meetings by providing real-time visual translation.
 - **Tech Stack:** Python, PyQt6, Gladia API, DeepL API, Bluetooth A2DP.
 - **License:** MIT
