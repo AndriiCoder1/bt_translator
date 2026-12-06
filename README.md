@@ -55,13 +55,16 @@ pip install pyinstaller
 ```bash
 pyinstaller build.spec
 ```
+This creates a folder dist/BluetoothAudioSink/ containing BluetoothAudioSink.exe.
+
 3. Build the Translator.exe:
 ```bash
 pyinstaller --onefile --windowed --name "Translator" translator_stream.py
 ```
 This will create dist/Translator.exe.
 
-## Important: Copy the generated Translator.exe into the dist/BluetoothAudioSink/ folder (next to BluetoothAudioSink.exe). Also, make sure your .env file with API keys is placed in this same folder.
+## How to run:
+You can place Translator.exe anywhere you like. Just make sure your .env file with API keys is either in the same folder as Translator.exe, or in the project root (one level up from the dist/ folder). The app will automatically find it.
 
 ## Credits
 The logic behind the Bluetooth audio capture (A2DP Sink) is based on the [bt-audio-sink](https://github.com/InfiArtt/bt-audio-sink) project (by InfiArtt), distributed under the MIT license.
