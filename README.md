@@ -66,9 +66,29 @@ This will create dist/Translator.exe.
 ## How to run:
 You can place Translator.exe anywhere you like. Just make sure your .env file with API keys is either in the same folder as Translator.exe, or in the project root (one level up from the dist/ folder). The app will automatically find it.
 
+## Technologies & APIs Used
+
+- **Gladia** — Real-time speech recognition (Streaming API).
+- **DeepL** — Machine translation (Free API).
+- **PyQt6** — Cross-platform GUI framework.
+- **SoundCard** — Audio capture from Windows loopback/A2DP devices.
+- **Bluetooth A2DP** — Wireless audio streaming protocol (Sink mode).
+  
+---
+
 ## Credits
+
 The logic behind the Bluetooth audio capture (A2DP Sink) is based on the [bt-audio-sink](https://github.com/InfiArtt/bt-audio-sink) project (by InfiArtt), distributed under the MIT license.
 I developed the entire translation pipeline, the PyQt6 interface, and the logic for working with Gladia/DeepL.
+
+## About the Author
+
+This project was created by **Andrii Kovalov** ([@AndriiCoder1](https://github.com/AndriiCoder1)).
+- **Purpose:** To break down language barriers during international calls and remote meetings by providing real-time visual translation.
+- **Tech Stack:** Python, PyQt6, Gladia API, DeepL API, Bluetooth A2DP.
+- **License:** MIT
+
+If you find this project useful, feel free to **star ⭐** the repository or fork it for your own needs!
 
 ### Related Projects
 
