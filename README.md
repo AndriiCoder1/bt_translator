@@ -8,7 +8,23 @@ Live Translator (Bluetooth) is an app for real-time speech translation during ph
 - Translation on 37 languages (DeepL API). 
 - A beautiful, semi-transparent interface built with PyQt6 (drag-and-drop, resizing).
 - Saving the translation history to a text file with timestamps.
-- 
+
+## Live Demo
+
+[▶ Watch the 2-minute video demonstration](https://drive.google.com/file/d/1r5U4TL_N5MIJCpP5AGKSZjBXkrv8uEtG/view?usp=sharing)
+
+This video demonstrates real-time speech translation during a phone call using a smartphone as the audio source.
+
+The demonstration includes:
+- Live audio capture from the smartphone via Bluetooth.
+- Real-time speech recognition and translation.
+- Translation latency during natural speech.
+- Switching the target language on the fly without interrupting the session.
+- Instant display of translated speech on the computer screen.
+
+The video includes original audio to demonstrate the actual translation workflow and response delay.
+
+  
 ### Supported Languages
 Russian, English (US/UK), German, French, Spanish, Italian, Ukrainian, Polish, Portuguese (Brazil/Portugal), Bulgarian, Czech, Danish, Greek, Estonian, Finnish, Hungarian, Lithuanian, Latvian, Norwegian, Romanian, Slovak, Slovenian, Swedish, Catalan, Turkish, Arabic, Hebrew, Hindi, Punjabi, Thai, Vietnamese, Chinese (Simplified), Japanese, Korean, Indonesian.
 
