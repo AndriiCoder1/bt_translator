@@ -13,7 +13,7 @@ Live Translator (Bluetooth) is an app for real-time speech translation during ph
 
 [▶ Watch the 2-minute video demonstration](https://drive.google.com/file/d/1r5U4TL_N5MIJCpP5AGKSZjBXkrv8uEtG/view?usp=sharing)
 
-This video demonstrates real-time speech translation during a phone call using a smartphone as the audio source.
+This video demonstrates real-time speech translation using audio from a smartphone, with TikTok as an example.
 
 The demonstration includes:
 - Live audio capture from the smartphone via Bluetooth.
