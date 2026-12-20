@@ -1,6 +1,6 @@
 # Live Translator (Bluetooth)
 
-Live Translator (Bluetooth) is an app for real-time speech translation during phone calls (GSM) and VoIP calls. It captures the audio from your phone via Bluetooth (A2DP Sink), recognizes speech using the Gladia API, and translates it using DeepL directly onto your PC or laptop screen
+Live Translator (Bluetooth) is an app for real-time speech translation of media audio (TikTok, YouTube, Telegram, WhatsApp voice messages, VoIP calls) played on your phone. It captures audio via Bluetooth A2DP Sink, recognizes speech using Gladia API, and translates it using DeepL onto your PC screen.
 
 ## Features
 - Audio capture from phone via Bluetooth (A2DP Sink).
